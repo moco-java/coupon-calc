@@ -1,0 +1,7 @@
+{
+  "title": "差一分钱不到门槛",
+  "note": "满 100 减 20，买了 99.99 元，不能用。",
+  "cart": [{"sku": "台灯", "category": "家居", "price": "99.99", "qty": 1}],
+  "coupons": [{"id": "满100减20", "type": "REDUCE", "threshold": "100", "value": "20"}],
+  "expectPay": "99.99"
+}

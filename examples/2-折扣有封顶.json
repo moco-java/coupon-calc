@@ -1,0 +1,7 @@
+{
+  "title": "折扣有封顶",
+  "note": "8 折本来能省 100 元，券上写了最多优惠 50 元。",
+  "cart": [{"sku": "电饭锅", "category": "家电", "price": "500", "qty": 1}],
+  "coupons": [{"id": "8折最多减50", "type": "DISCOUNT", "rate": 80, "maxOff": "50"}],
+  "expectPay": "450"
+}

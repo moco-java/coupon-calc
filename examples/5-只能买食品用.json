@@ -1,0 +1,14 @@
+{
+  "title": "只能买食品用的券",
+  "note": "食品一共 90 元，毛巾不算进门槛，也不分摊优惠。",
+  "cart": [
+    {"sku": "大米", "category": "食品", "price": "60", "qty": 1},
+    {"sku": "酱油", "category": "食品", "price": "15", "qty": 2},
+    {"sku": "毛巾", "category": "日用", "price": "25", "qty": 2}
+  ],
+  "coupons": [
+    {"id": "食品满80减15", "type": "REDUCE", "threshold": "80", "value": "15", "category": "食品"},
+    {"id": "食品满100减30", "type": "REDUCE", "threshold": "100", "value": "30", "category": "食品"}
+  ],
+  "expectPay": "125"
+}

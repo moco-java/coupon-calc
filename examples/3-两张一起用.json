@@ -1,0 +1,10 @@
+{
+  "title": "两张一起用：先打折，再满减",
+  "note": "200 元先打 8 折是 160，够满 150，再减 30，实付 130。如果反过来先减再打折，是 136 元。先后顺序要提前定好。",
+  "cart": [{"sku": "双肩包", "category": "箱包", "price": "200", "qty": 1}],
+  "coupons": [
+    {"id": "8折", "type": "DISCOUNT", "rate": 80, "stackable": true},
+    {"id": "满150减30", "type": "REDUCE", "threshold": "150", "value": "30", "stackable": true}
+  ],
+  "expectPay": "130"
+}

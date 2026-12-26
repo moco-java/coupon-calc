@@ -1,0 +1,11 @@
+{
+  "title": "自动挑最省的用法",
+  "note": "大额券不能和别的券一起用，但单独用它比两张小券加起来更省。",
+  "cart": [{"sku": "地毯", "category": "家居", "price": "300", "qty": 1}],
+  "coupons": [
+    {"id": "9折", "type": "DISCOUNT", "rate": 90, "stackable": true},
+    {"id": "满200减30", "type": "REDUCE", "threshold": "200", "value": "30", "stackable": true},
+    {"id": "满300减80（不可叠加）", "type": "REDUCE", "threshold": "300", "value": "80"}
+  ],
+  "expectPay": "220"
+}

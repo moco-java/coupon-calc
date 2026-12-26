@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>优惠券计算例子</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:24px auto;max-width:820px;padding:0 16px;color:#222}
+h1{font-size:22px}h2{font-size:17px;margin-bottom:4px}p{margin:4px 0 8px;color:#555}
+small{font-size:13px;font-weight:normal}.ok{color:#15803d}.bad{color:#b91c1c}
+pre{background:#f6f7f9;padding:12px 16px;border-radius:8px;white-space:pre-wrap;font:inherit;margin:0 0 24px}
+</style></head><body><h1>优惠券计算例子</h1>
+<section><h2>差一分钱不到门槛 <small class="ok">符合预期</small></h2><p>满 100 减 20，买了 99.99 元，不能用。</p><pre>原价 99.99，实付 99.99
+  没用「满100减20」：还差 0.01 元
+  台灯 × 1：原价 99.99，分摊后实付 99.99
+</pre></section>
+<section><h2>折扣有封顶 <small class="ok">符合预期</small></h2><p>8 折本来能省 100 元，券上写了最多优惠 50 元。</p><pre>原价 500.00，实付 450.00
+  用了「8折最多减50」，减 50.00
+  电饭锅 × 1：原价 500.00，分摊后实付 450.00
+</pre></section>
+<section><h2>两张一起用：先打折，再满减 <small class="ok">符合预期</small></h2><p>200 元先打 8 折是 160，够满 150，再减 30，实付 130。如果反过来先减再打折，是 136 元。先后顺序要提前定好。</p><pre>原价 200.00，实付 130.00
+  用了「8折」，减 40.00
+  用了「满150减30」，减 30.00
+  双肩包 × 1：原价 200.00，分摊后实付 130.00
+</pre></section>
+<section><h2>自动挑最省的用法 <small class="ok">符合预期</small></h2><p>大额券不能和别的券一起用，但单独用它比两张小券加起来更省。</p><pre>原价 300.00，实付 220.00
+  用了「满300减80（不可叠加）」，减 80.00
+  没用「9折」：能用，但这样买不是最省
+  没用「满200减30」：能用，但这样买不是最省
+  地毯 × 1：原价 300.00，分摊后实付 220.00
+</pre></section>
+<section><h2>只能买食品用的券 <small class="ok">符合预期</small></h2><p>食品一共 90 元，毛巾不算进门槛，也不分摊优惠。</p><pre>原价 140.00，实付 125.00
+  用了「食品满80减15」，减 15.00
+  没用「食品满100减30」：还差 10.00 元
+  大米 × 1：原价 60.00，分摊后实付 50.00
+  酱油 × 2：原价 30.00，分摊后实付 25.00
+  毛巾 × 2：原价 50.00，分摊后实付 50.00
+</pre></section>
+<section><h2>除不尽，还要分三次退 <small class="ok">符合预期</small></h2><p>3 件一共实付 20 元，每件 6.666…。分三次退完，加起来正好 20 元，不多退也不少退。</p><pre>原价 30.00，实付 20.00
+  用了「满30减10」，减 10.00
+  袜子 × 3：原价 30.00，分摊后实付 20.00
+  退 1 件「袜子」：退 6.66
+  退 1 件「袜子」：退 6.67
+  退 1 件「袜子」：退 6.67
+</pre></section></body></html>

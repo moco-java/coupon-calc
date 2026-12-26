@@ -1,0 +1,8 @@
+{
+  "title": "除不尽，还要分三次退",
+  "note": "3 件一共实付 20 元，每件 6.666…。分三次退完，加起来正好 20 元，不多退也不少退。",
+  "cart": [{"sku": "袜子", "category": "服饰", "price": "10", "qty": 3}],
+  "coupons": [{"id": "满30减10", "type": "REDUCE", "threshold": "30", "value": "10"}],
+  "refunds": [{"sku": "袜子", "qty": 1}, {"sku": "袜子", "qty": 1}, {"sku": "袜子", "qty": 1}],
+  "expectPay": "20"
+}
