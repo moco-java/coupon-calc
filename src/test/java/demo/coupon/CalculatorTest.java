@@ -2,6 +2,8 @@ package demo.coupon;
 
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -141,7 +143,7 @@ class CalculatorTest {
         assertTrue(stacked > 200, "叠加的情况太少，等于没测到：" + stacked);
     }
 
-    /** 笨办法：把所有券的子集都试一遍，只看总数，不看分摊。两类券品类不同时，折扣只影响重叠的部分。 */
+    /** 笨办法：把所有券的子集都试一遍，只看总数，不用 Calculator 的任何结果。 */
     private static long slow(List<Line> cart, List<Coupon> coupons) {
         long total = cart.stream().mapToLong(Line::totalCents).sum();
         long best = total;
@@ -156,21 +158,6 @@ class CalculatorTest {
                 continue;
             }
             use.sort((a, b) -> a.type().compareTo(b.type()));
-            // 只记两桶钱：食品、日用。折扣券不限品类而满减限食品时，要知道食品桶里被摊走多少，这种情况跳到精确比对
-            if (use.size() == 2 && use.get(0).category() == null && use.get(1).category() != null) {
-                long[] paid = Calculator.best(cart, List.of(alone(use.get(0)))).paidByLine();
-                if (Arrays.stream(paid).sum() == total) {
-                    continue;
-                }
-                long food = 0;
-                for (int i = 0; i < paid.length; i++) {
-                    food += "食品".equals(cart.get(i).category()) ? paid[i] : 0;
-                }
-                if (food > 0 && food >= use.get(1).thresholdCents()) {
-                    best = Math.min(best, Arrays.stream(paid).sum() - Math.min(food, use.get(1).valueCents()));
-                }
-                continue;
-            }
             long food = cart.stream().filter(l -> "食品".equals(l.category())).mapToLong(Line::totalCents).sum();
             long other = total - food;
             boolean ok = true;
@@ -189,7 +176,10 @@ class CalculatorTest {
                     ok = false;
                     break;
                 }
-                food -= off;   // 只关心总数，从哪桶扣都行；限食品的折扣也正好扣在食品桶
+                // 分两桶记：食品、其他。不限品类的券两桶都要扣，后面限食品的满减才知道食品还剩多少
+                long fromFood = c.category() != null ? off : foodShare(cart, base, off);
+                food -= fromFood;
+                other -= off - fromFood;
             }
             if (ok) {
                 best = Math.min(best, food + other);
@@ -198,7 +188,30 @@ class CalculatorTest {
         return best;
     }
 
-    private static Coupon alone(Coupon c) {
-        return new Coupon(c.id(), c.type(), c.thresholdCents(), c.rate(), c.valueCents(), c.maxOffCents(), c.category(), false);
+    /** 用小数算每行该摊多少，再一分一分补给零头最大的行。只在第一张券时要准，后面只看两桶的和。 */
+    private static long foodShare(List<Line> cart, long base, long off) {
+        long[] share = new long[cart.size()];
+        BigDecimal[] rest = new BigDecimal[cart.size()];
+        long left = off;
+        for (int i = 0; i < share.length; i++) {
+            BigDecimal exact = BigDecimal.valueOf(off).multiply(BigDecimal.valueOf(cart.get(i).totalCents()))
+                    .divide(BigDecimal.valueOf(base), 20, RoundingMode.HALF_UP);
+            share[i] = exact.longValue();
+            rest[i] = exact.subtract(BigDecimal.valueOf(share[i]));
+            left -= share[i];
+        }
+        for (; left > 0; left--) {
+            int max = 0;
+            for (int i = 1; i < rest.length; i++) {
+                max = rest[i].compareTo(rest[max]) > 0 ? i : max;
+            }
+            share[max]++;
+            rest[max] = BigDecimal.ONE.negate();
+        }
+        long food = 0;
+        for (int i = 0; i < share.length; i++) {
+            food += "食品".equals(cart.get(i).category()) ? share[i] : 0;
+        }
+        return food;
     }
 }
